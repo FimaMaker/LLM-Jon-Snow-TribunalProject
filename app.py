@@ -16,7 +16,7 @@ with st.sidebar:
     api_key = st.text_input("API key (leave empty if set in .env)", type="password", disabled=demo)
     model = st.text_input("Model (empty = default)", disabled=demo)
     st.divider()
-    language = st.selectbox("Output language", ["English", "Russian"])
+    language = "English"
     shuffle = st.checkbox("Shuffle advocate order for each judge", value=True)
     baseline = st.checkbox("Add baseline judge (no philosophy profile)", value=False)
 

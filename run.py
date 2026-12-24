@@ -2,7 +2,6 @@
     python run.py                      # one trial
     python run.py --runs 5 --baseline  # experiment: 5 trials + baseline judge
     python run.py --mock               # test without an API key
-    python run.py --language Russian
 """
 import argparse
 import os

@@ -58,8 +58,12 @@ The judges do not pretend to be Kant, Mill or Arendt and make no claim about wha
 ├── run.py                     Command-line runner (single trial or experiment)
 ├── list_models.py             Lists the models your API key can use
 ├── requirements.txt           Python dependencies
+├── requirements-dev.txt       Dependencies plus pytest
 ├── .env.example               Template for your API key settings
+├── .gitignore                 Keeps .env, caches and generated outputs out of git
 ├── README.md                  This file
+├── CLAUDE.md                  Context and working rules for AI coding assistants
+├── pytest.ini                 Test configuration
 ├── data/
 │   ├── charge_sheet.md        The shared case: facts, open questions, allowed verdicts
 │   ├── rules.md               Evidence and independence rules, included in every prompt
@@ -68,7 +72,9 @@ The judges do not pretend to be Kant, Mill or Arendt and make no claim about wha
 ├── tribunal/
 │   ├── core.py                Engine: prompts, validation, trials, reports, experiments
 │   └── llm.py                 Model adapter: gemini / groq / ollama / openai / anthropic / mock
-└── outputs/                   Generated reports (.md) and raw data (.json)
+├── tests/
+│   └── test_core.py           Offline test suite (24 tests, no API key needed)
+└── outputs/                   Generated reports (.md) and raw data (.json), not committed
 ```
 
 The prompts live in plain text files under `data/`, so they can be edited without touching the code.
@@ -151,6 +157,19 @@ python list_models.py gemini        # show which models your key can use
 - `outputs/trial_*.json`: the same trial as raw data
 - `outputs/experiment_*.md`: summary table of verdicts over many runs, and how often the judges agreed
 - The web interface also offers download buttons for the report and the raw data.
+
+### Tests
+
+The test suite runs fully offline (no API key, no network):
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+It checks the JSON parser, the advocate and judge validators (3 arguments, 120-word limit, exact verdict values, at least 2 reasons), the retry on invalid model output, the isolation of judges (a judge prompt never contains another judge's ruling), the shuffling and reproducibility of advocate order, full mock trials with and without the baseline judge, the report and experiment summaries, and the provider adapter (Gemini model fallback ranking, unknown provider, missing key).
+
+`CLAUDE.md` documents the project context, commands and the rules that must not be broken, so that AI coding assistants can work in the repository consistently.
 
 ---
 
