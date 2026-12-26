@@ -15,6 +15,7 @@ python run.py --mock                  # one trial, no API key needed
 python run.py --runs 10 --baseline    # experiment with a profile-less control judge
 python -m pytest                      # run the test suite (offline, no API key)
 python list_models.py gemini          # list models the configured key can use
+python analyze.py                     # compare verdicts across saved runs (outputs/, examples/)
 ```
 
 ## Layout
@@ -22,7 +23,7 @@ python list_models.py gemini          # list models the configured key can use
 - `tribunal/core.py`: prompts, JSON validation, `run_trial`, reports, experiments.
 - `tribunal/llm.py`: single `call_llm()` adapter for gemini / groq / ollama / openai / anthropic / mock.
 - `data/`: the case and all prompts as plain text (`charge_sheet.md`, `rules.md`, `advocates/*.md`, `judges/*.md`).
-- `app.py`: Streamlit UI. `run.py`: CLI. `tests/`: pytest suite.
+- `app.py`: Streamlit UI. `run.py`: CLI. `analyze.py`: statistics over saved runs. `tests/`: pytest suite.
 - `outputs/`: generated reports; not committed.
 
 ## Rules that must not be broken

@@ -57,6 +57,7 @@ The judges do not pretend to be Kant, Mill or Arendt and make no claim about wha
 ├── app.py                     Web interface (Streamlit)
 ├── run.py                     Command-line runner (single trial or experiment)
 ├── list_models.py             Lists the models your API key can use
+├── analyze.py                 Compares verdicts across many runs (agreement, baseline, order effect)
 ├── requirements.txt           Python dependencies
 ├── requirements-dev.txt       Dependencies plus pytest
 ├── .env.example               Template for your API key settings
@@ -73,7 +74,8 @@ The judges do not pretend to be Kant, Mill or Arendt and make no claim about wha
 │   ├── core.py                Engine: prompts, validation, trials, reports, experiments
 │   └── llm.py                 Model adapter: gemini / groq / ollama / openai / anthropic / mock
 ├── tests/
-│   └── test_core.py           Offline test suite (24 tests, no API key needed)
+│   ├── test_core.py           Offline tests for the engine and the provider adapter
+│   └── test_analyze.py        Offline tests for the experiment analysis
 └── outputs/                   Generated reports (.md) and raw data (.json), not committed
 ```
 
@@ -148,6 +150,7 @@ python run.py                       # one trial, printed and saved to outputs/
 python run.py --runs 10 --baseline  # experiment: 10 trials plus a baseline judge
 python run.py --runs 5 --no-shuffle # keep advocate order fixed (to test order effects)
 python run.py --mock                # test everything without an API key
+python analyze.py                   # analyse saved runs: agreement, baseline judge, order effect
 python list_models.py gemini        # show which models your key can use
 ```
 
@@ -157,6 +160,7 @@ python list_models.py gemini        # show which models your key can use
 - `outputs/trial_*.json`: the same trial as raw data
 - `outputs/experiment_*.md`: summary table of verdicts over many runs, and how often the judges agreed
 - The web interface also offers download buttons for the report and the raw data.
+- `python analyze.py` reads the saved `.json` files (from `outputs/` or `examples/`) and reports how often each judge says JUSTIFIED, how often the three profile judges agree, how close each profile judge is to the baseline judge, and whether the side of the first advocate shown to a judge affects the verdict. Add `--out analysis.md` to save the report.
 
 ### Tests
 
@@ -167,7 +171,7 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-It checks the JSON parser, the advocate and judge validators (3 arguments, 120-word limit, exact verdict values, at least 2 reasons), the retry on invalid model output, the isolation of judges (a judge prompt never contains another judge's ruling), the shuffling and reproducibility of advocate order, full mock trials with and without the baseline judge, the report and experiment summaries, and the provider adapter (Gemini model fallback ranking, unknown provider, missing key).
+It checks the JSON parser, the advocate and judge validators (3 arguments, 120-word limit, exact verdict values, at least 2 reasons), the retry on invalid model output, the isolation of judges (a judge prompt never contains another judge's ruling), the shuffling and reproducibility of advocate order, full mock trials with and without the baseline judge, the report and experiment summaries, the provider adapter (Gemini model fallback ranking, unknown provider, missing key), and the statistics in `analyze.py`.
 
 `CLAUDE.md` documents the project context, commands and the rules that must not be broken, so that AI coding assistants can work in the repository consistently.
 
